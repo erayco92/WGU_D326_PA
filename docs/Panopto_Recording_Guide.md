@@ -99,6 +99,24 @@ Demonstrate the SQL components developed for the D326 Performance Assessment, in
 |---|---|---|
 | 1 | 1 | Matching amounts |
 
+### Actual Validation Results
+
+| Metric | Result |
+|---|---|
+| Payment ID | 17503 |
+| Film | Rules Human |
+| Category | Horror |
+| Reporting Month | 2005-06 |
+| Detail Payment Count | 1 |
+| Summary Payment Count | 1 |
+| Detail Revenue | $7.99 |
+| Summary Revenue | $7.99 |
+| Validation Status | PASS |
+
+**Conclusion:** The trigger automatically updated the summary
+table when a new payment was inserted into the detailed table.
+Both payment counts and revenue totals matched.
+
 ## 8. Part F: Stored Procedure
 
 **Script:** `sql/06_part_f_refresh_procedure.sql`

@@ -13,6 +13,11 @@
 -- 4. Summary trigger created
 
 
+-- Refresh Schedule:
+-- Execute on the first day of each month at 2:00 AM
+-- in the business's local time zone.
+-- This results in 12 scheduled refreshes per year.
+-- Each execution performs a full historical refresh.
 CREATE OR REPLACE PROCEDURE pa_practice.refresh_rental_report()
 LANGUAGE plpgsql
 AS $$
