@@ -74,3 +74,37 @@ SELECT
 FROM pa_practice.rental_summary
 ORDER BY total_revenue DESC
 LIMIT 10;
+
+
+-- ============================================================
+-- Validation 5:
+-- Comprehensive reconciliation of monthly category groups.
+--
+-- Detects missing groups, unexpected groups, incorrect
+-- payment counts, and incorrect revenue totals.
+--
+-- Expected result: Zero rows.
+-- ============================================================
+
+WITH calculated_summary AS (
+    SELECT
+        rental_month,
+        category_name,
+        COUNT(*) AS calculated_payments,
+        SUM(payment_amount) AS calculated_revenue
+    FROM pa_practice.rental_detail
+    GROUP BY rental_month, category_name
+)
+SELECT
+    COALESCE(d.rental_month, s.rental_month) AS rental_month,
+    COALESCE(d.category_name, s.category_name) AS category_name,
+    d.calculated_payments,
+    s.total_payments AS stored_payments,
+    d.calculated_revenue,
+    s.total_revenue AS stored_revenue
+FROM calculated_summary AS d
+FULL OUTER JOIN pa_practice.rental_summary AS s
+    ON d.rental_month = s.rental_month
+    AND d.category_name = s.category_name
+WHERE d.calculated_payments IS DISTINCT FROM s.total_payments
+    OR d.calculated_revenue IS DISTINCT FROM s.total_revenue;
