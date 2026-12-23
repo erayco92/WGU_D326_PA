@@ -15,7 +15,7 @@
 
 **Talking points**
 
-"For requirement A, the business report I chose to create from the DVD rental dataset is DVD Rental Revenue by Film Category and Month. The purpose of this report is to answer a specific business question: which film categories generate the highest rental revenue each month, and how does their performance change over time?
+"For requirement A, the business report I chose to create is DVD Rental Revenue by Film Category and Month. The purpose of this report is to answer a specific business question: which film categories generate the highest rental revenue each month, and how does their performance change over time?
 
 I've designed two reporting tables that serve different purposes. The detailed table contains individual payment transactions, including the film, category, rental date, standard rental rate, and actual amount paid. Analysts can use these records to investigate changes in revenue.
 
@@ -23,9 +23,6 @@ The summary table groups those payments by rental month and film category. It pr
 
 For revenue, I'm using the actual payment amount and attributing it to the month in which the associated rental occurred, rather than the date the payment was received."
 
-**Execute:** Nothing yet. This is your introduction.
-
-**Show:** Briefly display the report title or the SQL script header and explain the business question.
 
 **Transition:** "Before I walk through the SQL for requirements B through F, I'll set up a separate reporting schema."
 
@@ -35,7 +32,7 @@ For revenue, I'm using the actual payment amount and attributing it to the month
 
 **Talking points**
 
-"For the initial setup, I'm using a separate schema called pa_practice. All of the original DVD rental data remains in the public schema, while the objects I'm creating for this assessment are organized separately.
+"For the initial setup, I'm creating a separate schema called pa_practice. All of the original DVD rental data remains in the public schema, while the objects I'm creating for this assessment are organized separately.
 
 CREATE SCHEMA IF NOT EXISTS creates the schema only if it isn't already present. This lets me rerun the setup without deleting existing objects. My extraction queries read from public, and my reporting operations write to pa_practice, so the original source records remain unchanged."
 

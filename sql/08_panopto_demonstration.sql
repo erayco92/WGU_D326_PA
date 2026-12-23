@@ -336,5 +336,5 @@ CALL pa_practice.refresh_rental_report();
 -- 14,596 total payments and 61,312.04 revenue in both tables;
 -- zero discrepancies in Validations 3 and 5.
 -- Optional: repeat Block 15, then Validations 1 and 2.
--- Part F1: Explain proposed pgAgent monthly schedule verbally.
+-- Part F1: Explain proposed pg_cron monthly schedule verbally.
 -- =====================================================================
